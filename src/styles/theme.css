@@ -1,0 +1,284 @@
+/* BrightBridge Design Tokens & Accessibility Themes
+ * Refined, calm, WCAG-aware educational design system.
+ * Uses local system font stacks so the platform works 100% offline with zero external requests.
+ */
+
+:root {
+  --font-sans: "Nunito", "Avenir Next", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+  --font-display: "Avenir Next", "SF Pro Rounded", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  /* Refined calm surface & ink system */
+  --bg-page: #f5f8fc;
+  --bg-surface: #ffffff;
+  --bg-header: rgba(255, 255, 255, 0.92);
+  --bg-subtle: #eef3f9;
+  --bg-soft-blue: #e8f2fc;
+  --bg-soft-green: #e7f6ef;
+  --bg-soft-yellow: #fff8e3;
+  --bg-soft-peach: #fff0e8;
+  --bg-soft-purple: #f1edfc;
+  --bg-soft-pink: #fdefF3;
+  --bg-soft-teal: #e5f5f6;
+  --bg-muted: #e9eff5;
+
+  --text-primary: #142235;
+  --text-secondary: #364b63;
+  --text-muted: #52677f;
+  --text-inverse: #ffffff;
+
+  --brand-primary: #215ea0;
+  --brand-primary-hover: #194a80;
+  --brand-primary-soft: #e3effb;
+  --brand-accent: #1d7a6e;
+
+  --accent-green: #176b4c;
+  --accent-green-soft: #def3ea;
+  --accent-amber: #7d5200;
+  --accent-amber-soft: #fff2cf;
+  --accent-coral: #a13a27;
+  --accent-coral-soft: #fde9e5;
+  --accent-purple: #4e398a;
+  --accent-purple-soft: #ede8fa;
+  --accent-teal: #156268;
+  --accent-teal-soft: #dff2f3;
+
+  --border-subtle: #d5e1ee;
+  --border-medium: #b8cadc;
+  --border-strong: #8fa8c2;
+  --focus-ring: #0f56b3;
+
+  /* Soft layered shadows */
+  --shadow-xs: 0 1px 2px rgba(20, 34, 53, 0.04);
+  --shadow-sm: 0 2px 8px rgba(20, 34, 53, 0.05), 0 1px 2px rgba(20, 34, 53, 0.03);
+  --shadow-md: 0 10px 24px -6px rgba(20, 34, 53, 0.09), 0 2px 6px rgba(20, 34, 53, 0.04);
+  --shadow-lg: 0 20px 40px -12px rgba(20, 34, 53, 0.14), 0 4px 12px rgba(20, 34, 53, 0.05);
+
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-full: 999px;
+
+  --line-height-body: 1.58;
+  --transition-speed: 0.2s;
+  --touch-target: 50px;
+  --container-max: 1220px;
+}
+
+/* Font size preferences */
+html[data-font-size="normal"] {
+  font-size: 16.5px;
+}
+
+html[data-font-size="large"] {
+  font-size: 19.5px;
+}
+
+html[data-font-size="xlarge"] {
+  font-size: 22.5px;
+}
+
+/* High-contrast mode */
+html[data-high-contrast="true"] {
+  --bg-page: #0a0f15;
+  --bg-surface: #121b26;
+  --bg-header: #121b26;
+  --bg-subtle: #182534;
+  --bg-soft-blue: #16293d;
+  --bg-soft-green: #122f24;
+  --bg-soft-yellow: #342b0c;
+  --bg-soft-peach: #371f14;
+  --bg-soft-purple: #241b3b;
+  --bg-soft-pink: #361b26;
+  --bg-soft-teal: #122e2f;
+  --bg-muted: #1e2a36;
+
+  --text-primary: #ffffff;
+  --text-secondary: #e6eef7;
+  --text-muted: #cbd8e6;
+  --text-inverse: #0a0f15;
+
+  --brand-primary: #ffd43b;
+  --brand-primary-hover: #ffe066;
+  --brand-primary-soft: #342b0c;
+  --brand-accent: #63e6be;
+
+  --accent-green: #63e6be;
+  --accent-green-soft: #122f24;
+  --accent-amber: #ffd43b;
+  --accent-amber-soft: #342b0c;
+  --accent-coral: #ff9f87;
+  --accent-coral-soft: #371f14;
+  --accent-purple: #d0bfff;
+  --accent-purple-soft: #241b3b;
+  --accent-teal: #66d9e8;
+  --accent-teal-soft: #122e2f;
+
+  --border-subtle: #667e96;
+  --border-medium: #8ea6be;
+  --border-strong: #c9d8e6;
+  --focus-ring: #ffd43b;
+
+  --shadow-xs: none;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+}
+
+/* Reduced motion preference */
+html[data-reduced-motion="true"],
+html[data-reduced-motion="true"] * {
+  --transition-speed: 0ms;
+  scroll-behavior: auto !important;
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-speed: 0ms;
+  }
+  * {
+    scroll-behavior: auto !important;
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Base reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  line-height: var(--line-height-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  margin: 0 0 0.45rem 0;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+
+p {
+  margin: 0 0 0.75rem 0;
+  color: var(--text-secondary);
+}
+
+img, svg {
+  max-width: 100%;
+  display: block;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+kbd {
+  display: inline-block;
+  padding: 0.12rem 0.42rem;
+  font-size: 0.82em;
+  font-weight: 700;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-medium);
+  border-radius: 6px;
+  box-shadow: 0 1px 0 var(--border-subtle);
+}
+
+/* Always-visible accessible keyboard focus */
+:focus-visible {
+  outline: 3.5px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: -120px;
+  left: 16px;
+  background: var(--brand-primary);
+  color: var(--text-inverse);
+  padding: 14px 20px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  text-decoration: none;
+  z-index: 9999;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Simplified interface mode */
+html[data-simplified="true"] .decorative-only {
+  display: none !important;
+}
+
+html[data-simplified="true"] .module-grid {
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)) !important;
+  gap: 1.5rem !important;
+}
+
+/* Print styles for Teacher Progress Reports */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 11.5pt !important;
+  }
+
+  .no-print,
+  .site-header,
+  .site-footer,
+  .skip-link,
+  .modal-backdrop {
+    display: none !important;
+  }
+
+  .app-main {
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .card {
+    box-shadow: none !important;
+    border: 1px solid #888888 !important;
+    break-inside: avoid;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+}
+
+.print-only {
+  display: none;
+}
