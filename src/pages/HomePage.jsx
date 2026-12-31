@@ -111,7 +111,7 @@ export default function HomePage({
 
         <div className="hero-illustration-frame decorative-only">
           <img
-            src="/images/welcome-bridge.svg"
+            src={`${import.meta.env.BASE_URL}images/welcome-bridge.svg`}
             alt="Colourful illustration of a bridge under a warm sun with letter A, number 3, and a golden star"
           />
         </div>
